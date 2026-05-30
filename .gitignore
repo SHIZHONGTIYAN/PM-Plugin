@@ -1,0 +1,10 @@
+﻿*.obj
+*.exe
+*.dll
+*.exp
+*.lib
+*.pdb
+*.log
+.env
+.DS_Store
+

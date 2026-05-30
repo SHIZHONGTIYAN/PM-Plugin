@@ -1,0 +1,25 @@
+# PM-Plugin Makefile for MinGW-w64
+# Build: mingw32-make -f Makefile.mingw
+
+CXX = g++
+DLLNAME = PMPlugin.dll
+WINDRES = windres
+
+CXXFLAGS = -std=c++17 -O2 -Wall -DUNICODE -D_UNICODE -DWIN32_LEAN_AND_MEAN
+LDFLAGS = -shared -static -lwinhttp -static-libgcc -static-libstdc++
+
+SOURCES = PMPlugin.cpp
+OBJECTS = $(SOURCES:.cpp=.o)
+
+all: $(DLLNAME)
+
+$(DLLNAME): $(OBJECTS)
+	$(CXX) $(LDFLAGS) -o $@ $^
+
+%.o: %.cpp PluginInterface.h
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	del /Q $(OBJECTS) $(DLLNAME) 2>nul
+
+.PHONY: all clean
