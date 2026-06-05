@@ -117,7 +117,7 @@ static time_t MaxUpdatedAt(const char* j) {
 }
 
 // Layout: [pct 48px] [4px gap] [bar] [stale 56px]
-static const int PCT_W = 40, STALE_W = 48;
+static const int PCT_W = 52, STALE_W = 48;
 
 static void DrawRow(HDC dc, int x, int y, int w, int h,
                     float pct, const wchar_t* pctTxt, COLORREF pctClr,
@@ -240,7 +240,7 @@ public:
             case TMI_NAME: return L"Points Magazine";
             case TMI_DESCRIPTION: return L"QClaw";
             case TMI_AUTHOR: return L"QClaw";
-            case TMI_VERSION: return L"4.6";
+            case TMI_VERSION: return L"4.7";
             default: return L"";
         }
     }
