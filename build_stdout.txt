@@ -1,0 +1,18 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.32
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+PMPlugin.cpp
+Microsoft (R) Incremental Linker Version 14.44.35227.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+/out:PMPlugin.dll 
+/dll 
+/implib:PMPlugin.lib 
+winhttp.lib 
+gdi32.lib 
+user32.lib 
+/OUT:PMPlugin_msvc.dll 
+PMPlugin.obj 
+  正在创建库 PMPlugin.lib 和对象 PMPlugin.exp

@@ -1,6 +1,6 @@
 // ============================================================
-// PM Plugin �?Points Magazine TrafficMonitor 插件
-// 上方=总弹�? (品红#ff66cc)，下�?当前弹匣% (青色#00ffff)
+// PM Plugin �?Points Magazine TrafficMonitor 插件
+// 上方=总弹�? (品红#ff66cc)，下�?当前弹匣% (青色#00ffff)
 // ============================================================
 #pragma once
 #include "PluginInterface_fixed.h"
@@ -10,7 +10,7 @@
 #include <ctime>
 
 // ============================================================
-// 当前弹匣�?// ============================================================
+// 当前弹匣�?// ============================================================
 class CPMCurrentMag : public IPluginItem
 {
 public:
@@ -34,9 +34,9 @@ class CPMTotal : public IPluginItem
 {
 public:
     CPMTotal() {}
-    virtual const wchar_t* GetItemName() const override { return L"PM 总弹�?; }
+    virtual const wchar_t* GetItemName() const override { return L"PM 总弹匣"; }
     virtual const wchar_t* GetItemId() const override { return L"PMTotal"; }
-    virtual const wchar_t* GetItemLableText() const override { return L"�?; }
+    virtual const wchar_t* GetItemLableText() const override { return L"总"; }
     virtual const wchar_t* GetItemValueText() const override;
     virtual const wchar_t* GetItemValueSampleText() const override { return L"46.9%"; }
     virtual bool IsCustomDraw() const override { return true; }
@@ -142,7 +142,7 @@ static std::string FetchUrl(const wchar_t* host, INTERNET_PORT port, const wchar
 }
 
 // ============================================================
-// 简�?JSON 提取 float
+// 简�?JSON 提取 float
 // ============================================================
 static float JsonExtractFloat(const char* json, const char* key)
 {
@@ -164,7 +164,7 @@ static float JsonExtractFloat(const char* json, const char* key)
 }
 
 // ============================================================
-// �?magazineDetails 提取指定弹匣 remaining/limit
+// �?magazineDetails 提取指定弹匣 remaining/limit
 // ============================================================
 static bool ExtractCurrentMagData(const char* json, const std::string& magName,
                                  float& outRem, float& outLimit)
@@ -202,7 +202,8 @@ void CPMPlugin::DataRequired()
     g_pmData.Unlock();
     if (now - last < 5) return;
 
-    // 1. 获取当前弹匣�?    std::string magJson = FetchUrl(L"127.0.0.1", 28793, L"/api/magazine-status");
+    // 1. 获取当前弹匣
+    std::string magJson = FetchUrl(L"127.0.0.1", 28793, L"/api/magazine-status");
     std::string currentName;
     if (!magJson.empty()) {
         size_t p = magJson.find("\"current\"");
@@ -267,7 +268,7 @@ const wchar_t* CPMPlugin::GetInfo(PluginInfoIndex index)
 {
     switch (index) {
     case TMI_NAME:        return L"Points Magazine";
-    case TMI_DESCRIPTION:  return L"QClaw 积分监控 �?显示弹匣余额百分�?;
+    case TMI_DESCRIPTION:  return L"QClaw 积分监控 — 显示弹匣余额百分比";
     case TMI_AUTHOR:      return L"QClaw Team";
     case TMI_COPYRIGHT:   return L"MIT";
     case TMI_VERSION:      return L"1.0";
@@ -304,13 +305,13 @@ void CPMCurrentMag::DrawItem(void* hDC, int x, int y, int w, int h, bool dark_mo
     float pct = g_pmData.currentPct;
     g_pmData.Unlock();
 
-    // 背景 �?深灰 RGB(20,20,20)
+    // 背景 �?深灰 RGB(20,20,20)
     RECT bg = { x+2, y+2, x+w-2, y+h-2 };
     HBRUSH bgBr = CreateSolidBrush(RGB(20,20,20));
     FillRect(dc, &bg, bgBr);
     DeleteObject(bgBr);
 
-    // 进度�?�?青色 #00ffff
+    // 进度�?�?青色 #00ffff
     if (pct > 0) {
         int fw = (int)((w - 4) * pct / 100.0f);
         if (fw > 0) {
@@ -321,7 +322,7 @@ void CPMCurrentMag::DrawItem(void* hDC, int x, int y, int w, int h, bool dark_mo
         }
     }
 
-    // 文字 �?始终 #00ffff
+    // 文字 �?始终 #00ffff
     SetBkMode(dc, TRANSPARENT);
     SetTextColor(dc, RGB(0,255,255));
     HFONT fnt = CreateFontW(h - 4, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
@@ -362,13 +363,13 @@ void CPMTotal::DrawItem(void* hDC, int x, int y, int w, int h, bool dark_mode)
     float pct = g_pmData.totalPct;
     g_pmData.Unlock();
 
-    // 背景 �?深灰 RGB(20,20,20)
+    // 背景 �?深灰 RGB(20,20,20)
     RECT bg = { x+2, y+2, x+w-2, y+h-2 };
     HBRUSH bgBr = CreateSolidBrush(RGB(20,20,20));
     FillRect(dc, &bg, bgBr);
     DeleteObject(bgBr);
 
-    // 进度�?�?品红 #ff66cc
+    // 进度�?�?品红 #ff66cc
     if (pct > 0) {
         int fw = (int)((w - 4) * pct / 100.0f);
         if (fw > 0) {
@@ -379,7 +380,7 @@ void CPMTotal::DrawItem(void* hDC, int x, int y, int w, int h, bool dark_mode)
         }
     }
 
-    // 文字 �?始终 #ff66cc
+    // 文字 �?始终 #ff66cc
     SetBkMode(dc, TRANSPARENT);
     SetTextColor(dc, RGB(255,102,204));
     HFONT fnt = CreateFontW(h - 4, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
